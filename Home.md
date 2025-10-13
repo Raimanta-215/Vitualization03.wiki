@@ -1,3 +1,5 @@
-* MACEDON Raisa
-* SCHOONYANS Ann-Lore
-* PIERRARD Marie
+  MACEDON Raisa
+
+  SCHOONYANS Ann-Lore
+
+  PIERRARD Marie
