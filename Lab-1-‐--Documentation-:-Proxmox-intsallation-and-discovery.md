@@ -26,3 +26,6 @@ the lab infrastructure is composed of two hypervisors (hyp0301 and hyp0302) and 
 | **stuMig** | **Migration Network** | - | - | Hypervisor Migration Interfaces | Reserved for VM migration traffic. |
 | **stuSan** | **SAN Network** | - | - | Hypervisor SAN Interfaces | Reserved for Storage Area Network traffic. |
 
+# Proxmox configuration
+
+## Installation steps
