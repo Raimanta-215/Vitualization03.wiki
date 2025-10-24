@@ -13,8 +13,8 @@ Participating students :  Pierrard Marie, Macedon Raisa, SCHOONYANS Ann-Lore
 # Current Ifrastructure State
 
 `image du plan global`
-<img width="874" height="860" alt="image" src="https://github.com/user-attachments/assets/93b64917-fc29-41ab-9c8e-539f6dc420c0" />
 
+<img width="826" height="780" alt="image" src="https://github.com/user-attachments/assets/c3f32446-5ec7-4256-bbcc-6d548cd91f61" />
 
 ## Network Diagram and addressing scheme
 
