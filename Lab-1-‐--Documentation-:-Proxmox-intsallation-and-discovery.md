@@ -16,7 +16,12 @@ Participating students :  Pierrard Marie, Macedon Raisa, SCHOONYANS Ann-Lore
 
 ## Network Diagram and addressing scheme
 
-the lab infrastructure is composed of two hypervisors (hyp0301 and hyp0302) and a firewall (fwns0301) that divise the network.
+The lab infrastructure is composed of two hypervisors (hyp0301 and hyp0302) and a firewall (fwns0301) that divise the network.
+
+The firewall ensures the logical separation of the subnets and routing between the different zones of the laboratory.
+
+Each hypervisor hosts a virtual machine connected via Linux Bridges, configured to support the VLAN of the VM zone (stuVmNet).
+The two hypervisors are also interconnected via the stuMig (migration) and stuSan (storage) networks.
 
 | Network Name | Purpose | IP Subnet (CIDR) | Default Gateway | Devices | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
