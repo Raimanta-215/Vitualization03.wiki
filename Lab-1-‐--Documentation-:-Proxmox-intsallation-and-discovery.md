@@ -123,7 +123,8 @@ In **Services → DHCP Server → OPT2**, enable the DHCP server with the follow
 
 ---
 
-#### 1. Installation of Proxmox VE
+### Installation of Proxmox VE
+#### 1. Installation
 Access the platform at [https://hyp-01.lab.ephec-ti.be](https://hyp-01.lab.ephec-ti.be) and start the virtual machine **hyp0301** (then repeat for **hyp0302**).
 
 During installation:
@@ -206,7 +207,18 @@ After installation, open a **shell** from Proxmox or connect to the VM via conso
 
 Verify network connectivity:
 
-```bash
 ping 10.3.0.254       # Test pfSense VLAN gateway
 ping 8.8.8.8          # Test external connectivity
 ping www.google.com   # Test DNS resolution
+
+---
+## Troubleshooting
+
+| **Problem** | **Probable Cause** | **Solution** |
+|--------------|--------------------|---------------|
+| No Internet access from the VM | Wrong VLAN tag or missing firewall rule | Check the VLAN tag, interface configuration, and pfSense firewall rules. |
+| pfSense not accessible from the jump server | Incorrect IP or gateway configuration | Verify the Management (MGM) interface IP and gateway settings. |
+| DHCP not working | VLAN interface not enabled | Enable the OPT2 interface and restart the DHCP service. |
+| Proxmox network not displayed | Bridge configuration not applied | Click "Apply Configuration" in the Network tab to activate the bridge. |
+| Remote login failed (wrong password) | User password was changed or forgotten | Open the VM **console** from the hypervisor and run the command `passwd` to reset the user password. |
+| Cannot ping pfSense (10.3.0.254) from Proxmox | Firewall rule not allowing ICMP or VLAN misconfiguration | Check that pfSense has an **allow all** rule on VLAN 30 (OPT2) and that the VLAN tag matches on both sides. |
