@@ -34,3 +34,79 @@ The two hypervisors are also interconnected via the stuMig (migration) and stuSa
 # Proxmox configuration
 
 ## Installation steps
+
+### Installation of the pfSense firewall (fwns0301)
+#### 1. Installation of pfSense (fwns0301)
+Access the platform at [https://hyp-01.lab.ephec-ti.be](https://hyp-01.lab.ephec-ti.be) and start the virtual machine **fwns0301**.  
+During installation, configure the following **static IP settings**:
+
+- **WAN:** `172.31.90.3/24`  
+- **Gateway:** `172.31.90.254`  
+- **DNS:** `172.31.90.254`
+
+Once the installation is complete, **reboot pfSense** to apply the configuration.
+
+#### 2. Interface assignment
+In the pfSense console menu, select **option 1 – Assign Interfaces**.  
+Assign the interfaces as follows:
+
+| Network | pfSense Interface | Device |
+|----------|-------------------|---------|
+| stuWan   | WAN               | vtnet0  |
+| stuMgm   | LAN               | vtnet1  |
+| stuVmNet | OPT1              | vtnet2  |
+
+#### 3. IP configuration
+In the console menu, select **option 2 – Set interface IP addresses**.  
+ ** !!Do not enable DHCP at this stage.**
+
+- **WAN:** `172.31.90.3/24`  
+- **LAN:** `172.31.80.203/24`
+
+#### 4. Access via the jump server
+From the EPHEC environment, open a **Remote Desktop (RDP)** connection to the jump server.  
+Then, in a browser (e.g. Firefox), access the pfSense web interface using the LAN IP:  
+[https://172.31.80.203](https://172.31.80.203)
+
+Log in with the default credentials and **immediately change the admin password** for security.
+
+#### 5. Renaming interfaces
+In **Interfaces → Assignments**, rename the interfaces as follows:
+
+| Original | New Name | Purpose |
+|-----------|-----------|----------|
+| LAN       | MGM       | Management Network |
+| OPT1      | VMNet     | Virtual Machine Network |
+
+#### 6. VLAN creation
+Go to **Interfaces → Assignments → VLANs** and create a VLAN on the **VMNet (OPT1)** interface:
+
+- **VLAN Tag:** `30`  
+- **IP Address:** `10.3.0.254/24`  
+- **Enable** the interface
+
+#### 7. Firewall rule configuration
+In **Firewall → Rules**, add a rule on the new VLAN interface (OPT2):
+
+| Parameter | Value |
+|------------|--------|
+| Action | Pass |
+| Protocol | Any |
+| Source | Any |
+| Destination | Any |
+
+This rule allows outbound traffic from the VM network to access the Internet.
+
+#### 8. DHCP configuration
+In **Services → DHCP Server → OPT2**, enable the DHCP server with the following configuration:
+
+- **Range:** `10.3.0.50 – 10.3.0.100`  
+- **Enable** the DHCP service on this interface
+
+#### 9. Verification
+- From the **jump server**, verify access to the pfSense web interface at `172.31.80.203`.  
+- From **Proxmox**, open a shell and verify Internet connectivity with:
+
+```bash
+ping www.google.com
+
