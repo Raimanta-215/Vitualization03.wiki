@@ -45,8 +45,12 @@ During installation, configure the following **static IP settings**:
 - **WAN:** `172.31.90.3/24`  
 - **Gateway:** `172.31.90.254`  
 - **DNS:** `172.31.90.254`
+<img width="769" height="433" alt="image" src="https://github.com/user-attachments/assets/8327e1d1-286d-4e59-b6fb-775aaae7dc69" />
 
 Once the installation is complete, **reboot pfSense** to apply the configuration.
+
+<img width="769" height="433" alt="image" src="https://github.com/user-attachments/assets/38ef338a-6a4d-4dba-bd42-0d7d490566d3" />
+
 
 #### 2. Interface assignment
 In the pfSense console menu, select **option 1 – Assign Interfaces**.  
@@ -80,12 +84,17 @@ In **Interfaces → Assignments**, rename the interfaces as follows:
 | LAN       | MGM       | Management Network |
 | OPT1      | VMNet     | Virtual Machine Network |
 
+<img width="873" height="458" alt="image" src="https://github.com/user-attachments/assets/d6ce6173-a1cb-4537-a016-7e6556575e4b" />
+
 #### 6. VLAN creation
 Go to **Interfaces → Assignments → VLANs** and create a VLAN on the **VMNet (OPT1)** interface:
 
 - **VLAN Tag:** `30`  
 - **IP Address:** `10.3.0.254/24`  
 - **Enable** the interface
+
+<img width="802" height="859" alt="image" src="https://github.com/user-attachments/assets/c7aa52f5-89bc-46f3-990b-1ba75e706f8f" />
+
 
 #### 7. Firewall rule configuration
 In **Firewall → Rules**, add a rule on the new VLAN interface (OPT2):
