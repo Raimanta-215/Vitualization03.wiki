@@ -69,6 +69,9 @@ In the console menu, select **option 2 – Set interface IP addresses**.
 - **WAN:** `172.31.90.3/24`  
 - **LAN:** `172.31.80.203/24`
 
+<img width="694" height="665" alt="image" src="https://github.com/user-attachments/assets/a856d8f0-6ee8-43a1-a683-955e28898836" />
+
+
 #### 4. Access via the jump server
 From the EPHEC environment, open a **Remote Desktop (RDP)** connection to the jump server.  
 Then, in a browser (e.g. Firefox), access the pfSense web interface using the LAN IP:  
@@ -116,10 +119,7 @@ In **Services → DHCP Server → OPT2**, enable the DHCP server with the follow
 
 #### 9. Verification
 - From the **jump server**, verify access to the pfSense web interface at `172.31.80.203`.  
-- From **Proxmox**, open a shell and verify Internet connectivity with:
-
-```bash
-ping www.google.com
+- From **Proxmox**, open a shell and verify Internet connectivity with: ping www.google.com
 
 ---
 
@@ -137,14 +137,14 @@ During installation:
    - **FQDN:** `hyp0301.lab.ephec-ti.be`
 4. Complete the installation and **reboot** the server.
 
-Once installed, access the Proxmox web interface via:  
-[https://172.31.80.32:8006](https://172.31.80.32:8006)
+Once installed, access the Proxmox web interface via a **Remote Desktop (RDP)**:  
+[https://172.31.80.32:8006](https://172.31.80.32:8006). The username is **root**. 
 
 #### 2. Network configuration
 
 In the Proxmox GUI:
 
-1. Go to **Datacenter → hyp0301 → Network**.
+1. Go to ** hyp0301 → Network**.
 2. **Create a new Linux Bridge** named `vmnets`:
    - **IPv4/CIDR:** *Leave empty (no IP)*  
    - **VLAN Aware:** Enabled  
@@ -152,10 +152,27 @@ In the Proxmox GUI:
 
 This bridge will handle all virtual machine traffic.
 
+#### 3. Storage configuration
 
-#### 3. VLAN configuration
+1. Navigate to **Disks → ZFS**.  
+2. Create a **ZFS Mirror (RAID 1)** volume using the two available disks.  
+3. Name the storage pool `ZFS`.  
 
-To allow VM connectivity on VLAN 30 (GID 3):
+<img width="596" height="330" alt="image" src="https://github.com/user-attachments/assets/f9179de5-2e6a-4dcf-9f9d-172391be3e46" />
+
+This configuration increases fault tolerance and ensures better performance for VM storage.
+
+
+#### 4. ISO image import
+
+1. In **Storage → local (hyp0301) → ISO Images**, click **Download from URL**.  
+2. Download the **Debian 13 NetInstall ISO**:
+https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-netinst.iso
+3. The ISO file will be used to install the first virtual machine.
+
+#### 5. VLAN configuration
+
+To allow VM connectivity on VLAN 30:
 
 1. Create a **VLAN sub-interface** on the `vmnets` bridge:
    - **Name:** `vmnets.30`
@@ -163,23 +180,7 @@ To allow VM connectivity on VLAN 30 (GID 3):
    - **IPv4 Address:** `10.3.0.253/24`
 2. Click **Apply Configuration** to activate the bridge.
 
-
-#### 4. Storage configuration
-
-1. Navigate to **Disks → ZFS**.  
-2. Create a **ZFS Mirror (RAID 1)** volume using the two available disks.  
-3. Name the storage pool, for example: `zfs-data`.  
-
-This configuration increases fault tolerance and ensures better performance for VM storage.
-
-
-#### 5. ISO image import
-
-1. In **Storage → local (hyp0301) → ISO Images**, click **Download from URL**.  
-2. Download the **Debian 13 NetInstall ISO**:
-https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-netinst.iso
-3. The ISO file will be used to install the first virtual machine.
-
+<img width="769" height="284" alt="image" src="https://github.com/user-attachments/assets/93a09fef-dc88-44ea-ad40-c919627302f1" />
 
 #### 6. Virtual machine deployment
 
@@ -191,6 +192,10 @@ https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-ne
 | **Node** | hyp0301 |
 | **ISO Image** | debian-13.1.0-amd64-netinst.iso |
 | **Network Device** | Bridge: `vmnets`, VLAN Tag: `30`, Firewall: Disabled |
+<img width="769" height="568" alt="image" src="https://github.com/user-attachments/assets/9500c935-597c-440a-b4b1-50e7afa78f7c" />
+<img width="745" height="553" alt="image" src="https://github.com/user-attachments/assets/a4e671a9-4efe-44d1-8390-048414a69cb4" />
+
+<img width="749" height="563" alt="image" src="https://github.com/user-attachments/assets/f7da50b2-53d8-45ed-81bb-4f940a6198d7" />
 
 3. Proceed with the Debian installation normally.
 
