@@ -110,3 +110,87 @@ In **Services → DHCP Server → OPT2**, enable the DHCP server with the follow
 ```bash
 ping www.google.com
 
+---
+
+#### 1. Installation of Proxmox VE
+Access the platform at [https://hyp-01.lab.ephec-ti.be](https://hyp-01.lab.ephec-ti.be) and start the virtual machine **hyp0301** (then repeat for **hyp0302**).
+
+During installation:
+
+1. Choose the **installation with GUI** to simplify management.  
+2. Select the **8 GB disk** as the installation target.  
+3. Configure the **network settings** as follows:
+   - **IP Address:** `172.31.80.32/24`
+   - **Gateway:** `172.31.80.254`
+   - **DNS:** `172.31.80.254`
+   - **FQDN:** `hyp0301.lab.ephec-ti.be`
+4. Complete the installation and **reboot** the server.
+
+Once installed, access the Proxmox web interface via:  
+[https://172.31.80.32:8006](https://172.31.80.32:8006)
+
+#### 2. Network configuration
+
+In the Proxmox GUI:
+
+1. Go to **Datacenter → hyp0301 → Network**.
+2. **Create a new Linux Bridge** named `vmnets`:
+   - **IPv4/CIDR:** *Leave empty (no IP)*  
+   - **VLAN Aware:** Enabled  
+   - **Bridge ports:** the physical interface connected to `stuVmNet`
+
+This bridge will handle all virtual machine traffic.
+
+
+#### 3. VLAN configuration
+
+To allow VM connectivity on VLAN 30 (GID 3):
+
+1. Create a **VLAN sub-interface** on the `vmnets` bridge:
+   - **Name:** `vmnets.30`
+   - **VLAN Tag:** `30`
+   - **IPv4 Address:** `10.3.0.253/24`
+2. Click **Apply Configuration** to activate the bridge.
+
+
+#### 4. Storage configuration
+
+1. Navigate to **Disks → ZFS**.  
+2. Create a **ZFS Mirror (RAID 1)** volume using the two available disks.  
+3. Name the storage pool, for example: `zfs-data`.  
+
+This configuration increases fault tolerance and ensures better performance for VM storage.
+
+
+#### 5. ISO image import
+
+1. In **Storage → local (hyp0301) → ISO Images**, click **Download from URL**.  
+2. Download the **Debian 13 NetInstall ISO**:
+https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-netinst.iso
+3. The ISO file will be used to install the first virtual machine.
+
+
+#### 6. Virtual machine deployment
+
+1. Click **Create VM** in the Proxmox interface.  
+2. Configure the VM with the following parameters:
+
+| Parameter | Value |
+|------------|--------|
+| **Node** | hyp0301 |
+| **ISO Image** | debian-13.1.0-amd64-netinst.iso |
+| **Network Device** | Bridge: `vmnets`, VLAN Tag: `30`, Firewall: Disabled |
+
+3. Proceed with the Debian installation normally.
+
+
+#### 7. Validation and testing
+
+After installation, open a **shell** from Proxmox or connect to the VM via console.
+
+Verify network connectivity:
+
+```bash
+ping 10.3.0.254       # Test pfSense VLAN gateway
+ping 8.8.8.8          # Test external connectivity
+ping www.google.com   # Test DNS resolution
