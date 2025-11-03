@@ -99,6 +99,10 @@ Once done, from one of the hypervizors we are going to migrate the VM to the oth
 <img width="826" height="626" alt="image" src="https://github.com/user-attachments/assets/baea5898-6e85-474b-a574-0d065055c539" />
 
 
+<img width="742" height="416" alt="image" src="https://github.com/user-attachments/assets/177e6311-e352-4305-a673-0e4df278aa34" />
+
+
+
 
 
 # ISSUES ENCOUNTERED 
@@ -111,11 +115,14 @@ As we had to make the LVM (logical volume manager) we encoutered an issue regard
 
 There was technicaly no problem with the volume to choose but we had to be careful to be on the right hypervizor when link the volume.
 
+The migration couldn't succeed because we have to detache the local disk 
 
-<img width="828" height="512" alt="image" src="https://github.com/user-attachments/assets/05a15685-2f9f-4aac-b09d-609e14f2969b" />
+<img width="660" height="270" alt="image" src="https://github.com/user-attachments/assets/bec8ce65-2333-4265-98e9-af3fb1fbea19" />
 
-Once the migration is willing to be done , there is a ZFS storage problem.
+<img width="1198" height="648" alt="image" src="https://github.com/user-attachments/assets/95bc79d9-bc18-44ee-b2b0-0b21eb6f7a54" />
 
-<img width="666" height="334" alt="image" src="https://github.com/user-attachments/assets/5d97e9d0-d7f6-4c01-83ce-4992aa7492f4" />
+
+
+
 
 
