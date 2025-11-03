@@ -71,4 +71,12 @@ In order to link the two hypervisers to the same SAN we will configure a iSCSI w
 
 
 
+# ISSUES ENCOUNTERED 
+
+As we had to make the LVM (logical volume manager) we encoutered an issue regarding the volume to be choosen. There was no volume with our name groupe specified. Whithout the possibility to contact our teachers , we could not finish the lab and make the verifications.
+
+<img width="936" height="593" alt="Capture d&#39;écran 2025-10-23 170328" src="https://github.com/user-attachments/assets/f6b903cd-1484-4b84-9ed5-e5a887a00f39" />
+
+<img width="702" height="489" alt="Capture d&#39;écran 2025-10-23 170312" src="https://github.com/user-attachments/assets/da3dd748-3f08-494a-8bdc-e0bc2ac13972" />
+
 
