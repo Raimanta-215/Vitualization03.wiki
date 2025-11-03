@@ -6,8 +6,11 @@
 ```
 
 # Lab 1 -  Documentation : Proxmox intsallation and discovery
+
 date : 24/10/2025
+
 group 3
+
 Participating students :  Pierrard Marie, Macedon Raisa, SCHOONYANS Ann-Lore
 
 # Current Ifrastructure State
