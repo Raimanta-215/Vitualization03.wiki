@@ -1,5 +1,12 @@
 # Lab 2 : Clustering Proxmox
 
+## Current Ifrastructure State
+
+`image du plan global`
+
+<img width="821" height="760" alt="image" src="https://github.com/user-attachments/assets/0f4b8bf7-d40d-46a3-ae86-74b9b7e7d4b8" />
+
+
 ## Network preparation 
 
 | Network Name | Purpose | IP Subnet (CIDR) | Default Gateway | Devices | Notes |
