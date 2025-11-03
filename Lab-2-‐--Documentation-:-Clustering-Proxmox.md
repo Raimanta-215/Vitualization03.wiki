@@ -1,5 +1,11 @@
 # Lab 2 : Clustering Proxmox
 
+date : 3/11/2025
+
+group 3
+
+Participating students :  Pierrard Marie, Macedon Raisa, SCHOONYANS Ann-Lore
+
 ## Current Ifrastructure State
 
 `image du plan global`
