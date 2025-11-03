@@ -81,6 +81,23 @@ In order to link the two hypervisers to the same SAN we will configure a iSCSI w
 
 <img width="827" height="429" alt="Capture d&#39;écran 2025-10-23 165405" src="https://github.com/user-attachments/assets/83cb883b-91a1-4b69-8073-6a21c396b2ef" />
 
+For the next step, we have to configure the LVM (logical volume manager) so both proxmox know on which storage to be based. 
+
+<img width="666" height="434" alt="image" src="https://github.com/user-attachments/assets/ce7f877a-29be-4bd8-9cea-dc2a6d70f3f8" />
+
+
+<img width="1222" height="367" alt="image" src="https://github.com/user-attachments/assets/a97e5184-4088-4a5d-bb1f-11ab787454d1" />
+
+## Validation
+
+The two hypervizors can ping each other.
+
+<img width="972" height="360" alt="image" src="https://github.com/user-attachments/assets/9a34c099-54b3-41c5-8e24-9b13b0f23a50" />
+
+Once done, from one of the hypervizors we are going to migrate the VM to the other one.
+
+<img width="826" height="626" alt="image" src="https://github.com/user-attachments/assets/baea5898-6e85-474b-a574-0d065055c539" />
+
 
 
 
@@ -91,5 +108,14 @@ As we had to make the LVM (logical volume manager) we encoutered an issue regard
 <img width="936" height="593" alt="Capture d&#39;écran 2025-10-23 170328" src="https://github.com/user-attachments/assets/f6b903cd-1484-4b84-9ed5-e5a887a00f39" />
 
 <img width="702" height="489" alt="Capture d&#39;écran 2025-10-23 170312" src="https://github.com/user-attachments/assets/da3dd748-3f08-494a-8bdc-e0bc2ac13972" />
+
+There was technicaly no problem with the volume to choose but we had to be careful to be on the right hypervizor when link the volume.
+
+
+<img width="828" height="512" alt="image" src="https://github.com/user-attachments/assets/05a15685-2f9f-4aac-b09d-609e14f2969b" />
+
+Once the migration is willing to be done , there is a ZFS storage problem.
+
+<img width="666" height="334" alt="image" src="https://github.com/user-attachments/assets/5d97e9d0-d7f6-4c01-83ce-4992aa7492f4" />
 
 
