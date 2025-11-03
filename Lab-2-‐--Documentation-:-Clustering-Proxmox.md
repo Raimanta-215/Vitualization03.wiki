@@ -9,3 +9,66 @@
 | **stuVmNet** | **VM Network** | `10.3.0.0/24` | `10.3.0.254` | Firewall VMNet sub-interface (VLAN GID), VM network bridge on hypervisor, VMs | Used for guest VM traffic. |
 | **stuMig** | **Migration Network** | `10.250.0.0/24` | - | Hypervisor Migration Interfaces | Reserved for VM migration traffic. |
 | **stuSan** | **SAN Network** | `10.250.1.0/24` | - | Hypervisor SAN Interfaces | Reserved for Storage Area Network traffic. |
+
+
+### Bridges creation on each proxmox
+
+- Bridge San linked with the physical interface connected to the network 'stuSan' set with the MTU to 9000
+In order to set the interface at this MTU, the network card must have the same value on the HYP01.
+
+<img width="627" height="396" alt="Capture d&#39;écran 2025-10-23 163047" src="https://github.com/user-attachments/assets/2f76efd7-3d94-4a15-87f4-1de21cb7d2b4" />
+
+<img width="912" height="522" alt="Capture d&#39;écran 2025-10-23 163731" src="https://github.com/user-attachments/assets/f25fb9b8-8d5c-45d1-b296-11c372806231" />
+
+
+- Bridge migration linked with the physical interface connected to the 'stuMig' network
+- Bridge vmNet that does not have an IP, the VLANs on it are enabled. It is linked with the physical interface connected to the 'stuVmNet' network
+
+The procedure is the same for all the bridges. 
+
+After applying the changes, the final result is as follows :
+
+
+<img width="1228" height="453" alt="Capture d&#39;écran 2025-10-23 163707" src="https://github.com/user-attachments/assets/504c56fb-903d-4908-9e51-5e53ed23fe34" />
+
+
+
+Réseau / Interface | Hyperviseur 1 (Hyp 1) | Hyperviseur 2 (Hyp 2) | Rôle / Description
+-- | -- | -- | --
+Interface de Management | 10.250.0.3 | 10.250.0.103 | Accès à l'interface graphique Proxmox.
+Bridge san | 10.250.0.3/24 | 10.250.0.13/24 | Réseau de stockage SAN (Connecté à stuSan, MTU 9000) 
+Bridge migration | 10.250.1.3/24 | 10.250.1.13/24 |Réseau dédié à la Migration des VMs (Connecté à stuMig) 
+Portail iSCSI (SAN) | 10.250.0.23 | 10.250.0.23 | Adresse du serveur de stockage iSCSI 
+Bridge vmNet | Pas d'IP  | Pas d'IP  | Réseau pour les VMs, avec VLANs activés (Connecté à stuVmNet)
+
+
+### Cluster creation 
+
+This step starts on the fisrt proxmox which will create the cluster and will be able to receive other hosts based on a shared key.
+
+<img width="831" height="296" alt="Capture d&#39;écran 2025-10-23 163926" src="https://github.com/user-attachments/assets/1c4a9d4e-e19e-4b72-9fcb-bbbb5e9e856c" />
+
+The cluster being created, a key will allow us to join it from the second proxmox.
+
+On the second proxmox we will have to copy it but also have the password to the proxmox, its IP and the IP of the cluster.
+
+<img width="820" height="330" alt="Capture d&#39;écran 2025-10-23 164025" src="https://github.com/user-attachments/assets/70d96194-475a-40e5-a22c-b5e881617a8a" />
+
+To be sure the cluster had been created, on the first proxmox, we must have the name of both hypervisers.
+
+<img width="395" height="184" alt="Capture d&#39;écran 2025-10-23 164833" src="https://github.com/user-attachments/assets/08bd6a8d-f215-4eea-903e-b201560e521a" />
+
+Once the cluster is done, we must have the migration network configured by adding the IP of the bridge migration on the first proxmox.
+
+<img width="1114" height="780" alt="Capture d&#39;écran 2025-10-23 164954" src="https://github.com/user-attachments/assets/a6c90086-58a8-432c-9bbe-7be69e79d132" />
+
+### SAN configuration 
+
+In order to link the two hypervisers to the same SAN we will configure a iSCSI which is a storage network protocol .
+
+<img width="827" height="429" alt="Capture d&#39;écran 2025-10-23 165405" src="https://github.com/user-attachments/assets/83cb883b-91a1-4b69-8073-6a21c396b2ef" />
+
+
+
+
+
