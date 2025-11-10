@@ -6,6 +6,10 @@ group 3
 
 Participating students :  Pierrard Marie, Macedon Raisa, SCHOONYANS Ann-Lore
 
+# Storage modifications
+
+
+
 ### Questions 
 
 1. What does the acronym "fsmo" stand for in this course? Briefly explain the
