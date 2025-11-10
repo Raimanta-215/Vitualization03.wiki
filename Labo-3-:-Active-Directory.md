@@ -25,7 +25,33 @@ Then the pool created earlier called ZFS must also be removed from the hyperviso
 
 `zpool detroy ZFS`
 
+Header can remain not deleted and still on the disk, use `lsblk -f` to display the Storage division
+
+Once identified the disk ZFS is still alocate , delete completely using `wipefs -a /dev/vdb`
+
+<img width="846" height="326" alt="image" src="https://github.com/user-attachments/assets/45ae1fc4-ee47-4313-b815-26fe8b323087" />
+
+
+## New directory storage 
+
+`lsblk -f` to display the Storage division
+
+Once the old ZFS disk is available, we can fromat it to receive our ISOs, so create a partition on it .
+
+<img width="865" height="983" alt="image" src="https://github.com/user-attachments/assets/2881aab4-307c-4d6f-8fe4-1e503f4fa417" />
+
+On the second step , we are going to mount the image as if it is the file we created with `mkdir /iso_storage` on our hypervisor.
+
+<img width="858" height="256" alt="image" src="https://github.com/user-attachments/assets/3e4369c3-227e-47de-86c9-a93130070f7f" />
+
+
+
 # Issures encountered 
+
+On local storage we tried to download the ISO but the amount of space was unavailable. We had to use the available disks as the one previously for the ZFS 
+
+<img width="796" height="110" alt="image" src="https://github.com/user-attachments/assets/622ad968-d82d-4bd4-afa4-de20c4e1cce0" />
+
 
 
 
