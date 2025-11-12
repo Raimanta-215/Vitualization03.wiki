@@ -32,6 +32,9 @@ Once identified the disk ZFS is still alocate , delete completely using `wipefs 
 <img width="846" height="326" alt="image" src="https://github.com/user-attachments/assets/45ae1fc4-ee47-4313-b815-26fe8b323087" />
 
 
+<img width="604" height="328" alt="image" src="https://github.com/user-attachments/assets/7a8fb711-6323-4e21-8126-f62597139415" />
+
+
 ## New directory storage 
 
 `lsblk -f` to display the Storage division
@@ -44,6 +47,25 @@ On the second step , we are going to mount the image as if it is the file we cre
 
 <img width="858" height="256" alt="image" src="https://github.com/user-attachments/assets/3e4369c3-227e-47de-86c9-a93130070f7f" />
 
+<img width="1109" height="868" alt="image" src="https://github.com/user-attachments/assets/79e73c3c-ceaa-4a9d-8074-4e64b0c4a055" />
+
+[Lien iso windows](https://go.microsoft.com/fwlink/?linkid=2293312&clcid=0x409&culture=en-us&country=us)
+
+Iso is installed on the new storaged dedicated to it 
+
+<img width="1236" height="154" alt="image" src="https://github.com/user-attachments/assets/d64d7de5-8932-4e4b-b307-73f41ea560bd" />
+
+## VM installation
+
+<img width="1125" height="433" alt="image" src="https://github.com/user-attachments/assets/b7eaa34d-506b-4e45-9811-b616d90687c2" />
+
+System must be connected to the LVM storage in order to get the 50Gb
+
+<img width="1138" height="593" alt="image" src="https://github.com/user-attachments/assets/bddca530-f2fb-43c4-b667-7180e11f0089" />
+
+### Recap 
+
+<img width="1072" height="644" alt="image" src="https://github.com/user-attachments/assets/15900656-c725-4a67-b7bc-f62fe727edcf" />
 
 
 # Issures encountered 
