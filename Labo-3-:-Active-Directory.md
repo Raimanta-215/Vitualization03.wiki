@@ -88,5 +88,15 @@ The acronyme "FSMO" stands for Flexible Single Master Operations which designes 
 
 2. What is a GPO? What is it for?
 
+Group Policy Objects are a set of rules and settings integrated into Windows Server that centralize the management of the user environment and the configuration of machines. They are used in an Active Directory environment to apply security, user environment, and domain computer settings.
 
- 
+3. In User Groups, what is the difference between a Security Group and a Distribution Group? What are the possible scopes of a Security Group and what does each scope mean?
+
+Security groups allow you to manage user and computer access to shared IT resources. 
+
+Distribution groups allow you to send emails to a set of users without the sender having to individually enter each recipient's email address.
+
+There are 3 scopes of a Security Group : 
+* Universal : On any domain within the same forest or trusting forests
+* Global : On any domain in the same forest, or trusting domains or forests
+* Domain Local : Within the same domain
