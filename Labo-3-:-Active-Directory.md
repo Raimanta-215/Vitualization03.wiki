@@ -73,7 +73,13 @@ Yet, we haven't configured Windows on the first VM. In consequence, we can clone
 
 ## Virtio Win
 
+Downloading the iso in a file we can share to the VM.
+
 <img width="900" height="453" alt="image" src="https://github.com/user-attachments/assets/74910d0e-60ef-4fe8-9aba-0816fa9b1dae" />
+
+Here iso_storage file will also be the file for virtio-win.iso
+
+<img width="1024" height="731" alt="image" src="https://github.com/user-attachments/assets/a277bada-7dc3-4ccc-85ec-49db7f63b8ac" />
 
 ## Windows Installation
 
