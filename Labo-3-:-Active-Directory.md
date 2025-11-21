@@ -67,6 +67,12 @@ System must be connected to the LVM storage in order to get the 50Gb
 
 <img width="1072" height="644" alt="image" src="https://github.com/user-attachments/assets/15900656-c725-4a67-b7bc-f62fe727edcf" />
 
+## VM 2
+
+Yet, we haven't configured Windows on the first VM. In consequence, we can clone the VM to make a second one.
+
+
+
 
 # Issures encountered 
 
