@@ -71,6 +71,16 @@ System must be connected to the LVM storage in order to get the 50Gb
 
 Yet, we haven't configured Windows on the first VM. In consequence, we can clone the VM to make a second one.
 
+## Virtio Win
+
+<img width="900" height="453" alt="image" src="https://github.com/user-attachments/assets/74910d0e-60ef-4fe8-9aba-0816fa9b1dae" />
+
+## Windows Installation
+
+<img width="904" height="477" alt="image" src="https://github.com/user-attachments/assets/ef1a7417-d9ef-4658-937d-74dd276975b4" />
+
+<img width="849" height="536" alt="image" src="https://github.com/user-attachments/assets/128fdf7a-547a-4562-ab26-868adcb07a20" />
+
 
 
 
