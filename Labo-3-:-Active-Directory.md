@@ -144,6 +144,52 @@ On this page, click Install
 
 <img width="882" height="565" alt="image" src="https://github.com/user-attachments/assets/c7b4167e-275b-42be-88e6-87059357c1c1" />
 
+In the dashboard after the installation, there is a flag with an exclamation mark. We click on and select “Promote this server to a domain controller.”
+
+We created a new forest with the domain-name formation.lab
+
+<img width="850" height="639" alt="image" src="https://github.com/user-attachments/assets/8628e277-612e-4064-b486-37e4361318de" />
+
+<img width="866" height="628" alt="image" src="https://github.com/user-attachments/assets/5cf36e95-35f9-4853-98eb-6806ca0fc50a" />
+
+Now click on Install
+
+<img width="867" height="638" alt="image" src="https://github.com/user-attachments/assets/3ce1a709-da90-444d-b221-6145debb2bf1" />
+
+Verification : Check the installation with the commands "dcdiag" and "dcdiag /test:DNS" in the command prompt
+Ce qui montre que mon domain Controller a bien été promu and the DNS run
+
+<img width="1228" height="599" alt="image" src="https://github.com/user-attachments/assets/444e8268-936d-4e68-b861-5afe63d35582" />
+
+<img width="927" height="650" alt="image" src="https://github.com/user-attachments/assets/da3fb972-00b2-42b9-ad6b-3983cdf16134" />
+
+<img width="1225" height="588" alt="image" src="https://github.com/user-attachments/assets/40f89a42-85a4-491b-acea-45bb6b94742e" />
+
+We are go to the console DHCP in tools and we refrech the server to come green 
+
+<img width="655" height="453" alt="image" src="https://github.com/user-attachments/assets/5c5c09b5-e799-4742-ba81-c72b308ee29a" />
+
+We are create a new scope for the client : 
+
+<img width="937" height="194" alt="image" src="https://github.com/user-attachments/assets/c0d05d41-4b95-43a0-b370-73237b520cd0" />
+
+<img width="580" height="245" alt="image" src="https://github.com/user-attachments/assets/e4472225-6552-4da9-8ab2-119f3b9951e4" />
+
+<img width="609" height="492" alt="image" src="https://github.com/user-attachments/assets/afe52e38-1e2e-4308-8df0-408237de76a9" />
+
+<img width="578" height="271" alt="image" src="https://github.com/user-attachments/assets/3d3a87e8-4162-4276-8148-f284392a37c6" />
+
+<img width="571" height="216" alt="image" src="https://github.com/user-attachments/assets/f86c22d7-3031-47bf-89ee-84f94c2de830" />
+
+## Managing AD with the ADUC Console
+
+
+
+
+
+
+
+
 
 
 
