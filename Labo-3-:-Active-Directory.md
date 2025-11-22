@@ -103,34 +103,73 @@ Then, you install the configuration of the VM.
 
 <img width="810" height="318" alt="image" src="https://github.com/user-attachments/assets/c7b6d205-a8a1-4ed4-8fb6-e93944fbbf5c" />
 
-When you finalise the installation, you arrives on this page, the server management where you can configure the network, the policies and fonctionnalities.
+When you finish the installation, you arrive on this page: the Server Management, where you can configure the network, policies and features.
 
 Repeat the same steps for the second VM.
 
 ## Domain configuration
 
-We are configure the Domain Controller so the first Vm that we created. In the local server, wa change their nane in DC-01 for the first Domain Controller. Resart your VM, so the chagement will be save.
+We are configuring the Domain Controller on the first VM that we created. In the local server, we change its name to DC-01 for the first Domain Controller. Restart your VM so the change will be saved.
 
 <img width="1235" height="586" alt="image" src="https://github.com/user-attachments/assets/c1b6f530-f583-448b-9143-dacfa0300b8b" />
 
-You can configure the right time zone
+You can also configure the correct time zone
 
 <img width="905" height="710" alt="image" src="https://github.com/user-attachments/assets/66d6ce4d-489a-4b6b-8cfb-7cf2df594c81" />
 
-We configure now the stactic IP
+Now we configure the stactic IP
 
 <img width="1498" height="676" alt="image" src="https://github.com/user-attachments/assets/84e46bf2-41a5-418c-840c-e215986a7fa3" />
 
+Verification : 
+
+<img width="856" height="547" alt="image" src="https://github.com/user-attachments/assets/07e2805d-6da2-4db5-a9ba-c91adb3cac78" />
+
+To configure the roles, go to Manage in the right-hand dashboard and select Add Roles and Features.
+
+<img width="881" height="361" alt="image" src="https://github.com/user-attachments/assets/07cff083-d919-4212-be87-3aebc6a48228" />
+
+<img width="877" height="593" alt="image" src="https://github.com/user-attachments/assets/e949ebdb-07d3-4882-9fa7-91a0c2093bec" />
+
+On the "Server Roles", select : 
+
+* Active Directory Domain Services
+* DHCP Server
+* DNS Server
+* File and Storage Services
+
+<img width="874" height="573" alt="image" src="https://github.com/user-attachments/assets/c62775cd-4f62-47a8-b3c1-19bb999a7fa7" />
+
+On this page, click Install
+
+<img width="882" height="565" alt="image" src="https://github.com/user-attachments/assets/c7b4167e-275b-42be-88e6-87059357c1c1" />
 
 
 
 
+
+
+
+
+
+We create a second VLAN_CLIENT for the pc of client and assigned to OPT3
+
+<img width="993" height="174" alt="image" src="https://github.com/user-attachments/assets/f922d9d5-aa65-47f7-b7cf-d75ade6c8b3d" />
+
+<img width="918" height="273" alt="image" src="https://github.com/user-attachments/assets/a331daec-e41f-401a-9e4e-94495b4e0ea8" />
 
 # Issures encountered 
 
 On local storage we tried to download the ISO but the amount of space was unavailable. We had to use the available disks as the one previously for the ZFS 
 
 <img width="796" height="110" alt="image" src="https://github.com/user-attachments/assets/622ad968-d82d-4bd4-afa4-de20c4e1cce0" />
+
+When the VM retarted the Network card was desactived. For this, we have search ncpa.cpl and reactivate the card
+<img width="407" height="298" alt="image" src="https://github.com/user-attachments/assets/c233e93f-049e-4b75-99b0-72e99592b01b" />
+
+We have so installed de VirtIO driver
+<img width="892" height="472" alt="image" src="https://github.com/user-attachments/assets/4c575b97-e3fd-4634-8b0b-7699cf5a1044" />
+
 
 
 
