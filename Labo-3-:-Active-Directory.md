@@ -183,6 +183,45 @@ We are create a new scope for the client :
 
 ## Managing AD with the ADUC Console
 
+On the dashboard, click on Tools Active Directory Users and Computers.
+
+We create a new domain-name 
+
+<img width="916" height="592" alt="image" src="https://github.com/user-attachments/assets/8a986883-a14b-482f-af1b-e46eb5aa0e95" />
+
+Create the 3 Organizationnal Units  : 
+
+* Users
+* Groups
+* Computers
+
+<img width="500" height="433" alt="image" src="https://github.com/user-attachments/assets/a8d04f09-3b55-4d2d-8780-848f9cfb8137" />
+
+<img width="503" height="442" alt="image" src="https://github.com/user-attachments/assets/97a9705c-e65f-4c9d-976b-a0847ef35b0f" />
+
+<img width="495" height="430" alt="image" src="https://github.com/user-attachments/assets/a7867e6d-1718-422a-af3c-f93473857806" />
+
+We create a user in your name in the OU users
+
+<img width="849" height="370" alt="image" src="https://github.com/user-attachments/assets/ddf6140d-68a5-4cae-8ae1-4c7dfaf28784" />
+
+<img width="504" height="429" alt="image" src="https://github.com/user-attachments/assets/4c5a628a-09c0-422f-b4fd-7755d4de109d" />
+
+We create also a "students" group in the OU groups
+
+<img width="813" height="332" alt="image" src="https://github.com/user-attachments/assets/52996a0c-60d8-4a3f-af13-704ab87f7f85" />
+
+<img width="492" height="424" alt="image" src="https://github.com/user-attachments/assets/c2a7dfff-caa9-4e6c-a9fb-7f1a45941ba7" />
+
+Then add your user to the "students" group. 
+
+<img width="435" height="222" alt="image" src="https://github.com/user-attachments/assets/81d4194a-4c2a-438a-86b8-84410c6de240" />
+
+
+
+
+
+
 
 
 
