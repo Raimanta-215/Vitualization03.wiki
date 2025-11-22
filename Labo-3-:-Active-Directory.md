@@ -103,7 +103,28 @@ Then, you install the configuration of the VM.
 
 <img width="810" height="318" alt="image" src="https://github.com/user-attachments/assets/c7b6d205-a8a1-4ed4-8fb6-e93944fbbf5c" />
 
+When you finalise the installation, you arrives on this page, the server management where you can configure the network, the policies and fonctionnalities.
+
 Repeat the same steps for the second VM.
+
+## Domain configuration
+
+We are configure the Domain Controller so the first Vm that we created. In the local server, wa change their nane in DC-01 for the first Domain Controller. Resart your VM, so the chagement will be save.
+
+<img width="1235" height="586" alt="image" src="https://github.com/user-attachments/assets/c1b6f530-f583-448b-9143-dacfa0300b8b" />
+
+You can configure the right time zone
+
+<img width="905" height="710" alt="image" src="https://github.com/user-attachments/assets/66d6ce4d-489a-4b6b-8cfb-7cf2df594c81" />
+
+We configure now the stactic IP
+
+<img width="1498" height="676" alt="image" src="https://github.com/user-attachments/assets/84e46bf2-41a5-418c-840c-e215986a7fa3" />
+
+
+
+
+
 
 # Issures encountered 
 
