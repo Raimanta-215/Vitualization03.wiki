@@ -87,8 +87,23 @@ Here iso_storage file will also be the file for virtio-win.iso
 
 <img width="849" height="536" alt="image" src="https://github.com/user-attachments/assets/128fdf7a-547a-4562-ab26-868adcb07a20" />
 
+Choose the correct VirtIO disk driver
 
+<img width="510" height="536" alt="image" src="https://github.com/user-attachments/assets/67c492b7-345e-4ec3-a256-f54d18b53af5" />
 
+Create the partition with a size of 50GB
+
+<img width="979" height="343" alt="image" src="https://github.com/user-attachments/assets/ef43c970-4b81-4b4f-9007-8ddaa804b2a5" />
+
+We select Partition 3 to install the OS 
+
+<img width="988" height="326" alt="image" src="https://github.com/user-attachments/assets/9cc855b4-2ecf-4b78-94aa-b64c8b657d83" />
+
+Then, you install the configuration of the VM.
+
+<img width="810" height="318" alt="image" src="https://github.com/user-attachments/assets/c7b6d205-a8a1-4ed4-8fb6-e93944fbbf5c" />
+
+Repeat the same steps for the second VM.
 
 # Issures encountered 
 
