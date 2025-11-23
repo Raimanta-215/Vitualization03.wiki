@@ -113,6 +113,10 @@ We are configuring the Domain Controller on the first VM that we created. In the
 
 <img width="1235" height="586" alt="image" src="https://github.com/user-attachments/assets/c1b6f530-f583-448b-9143-dacfa0300b8b" />
 
+Repeat the same for the Client 
+
+<img width="394" height="469" alt="image" src="https://github.com/user-attachments/assets/0040cda2-9af8-4cfc-8481-d140ccd71217" />
+
 You can also configure the correct time zone
 
 <img width="905" height="710" alt="image" src="https://github.com/user-attachments/assets/66d6ce4d-489a-4b6b-8cfb-7cf2df594c81" />
@@ -216,6 +220,19 @@ We create also a "students" group in the OU groups
 Then add your user to the "students" group. 
 
 <img width="435" height="222" alt="image" src="https://github.com/user-attachments/assets/81d4194a-4c2a-438a-86b8-84410c6de240" />
+
+We configure the server AD as server DNS. So we put the IP of the domain controller to Primary DNS Server
+
+<img width="919" height="735" alt="image" src="https://github.com/user-attachments/assets/06110a6f-5766-483d-a7c7-542f9c68adec" />
+
+We can go in services.mcs with windows+r in standart and we start Workstation to choose ons domain
+
+<img width="915" height="670" alt="image" src="https://github.com/user-attachments/assets/efd63dc3-c6e9-4638-9d7f-97f6e98e111e" />
+
+In sysdm.cpl, on click on change and under Member of we put the domain-name
+
+<img width="744" height="539" alt="image" src="https://github.com/user-attachments/assets/c0350ef2-581b-4c90-bc37-676611aba45a" />
+
 
 
 
