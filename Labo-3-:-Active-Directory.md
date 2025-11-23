@@ -203,7 +203,7 @@ Create the 3 Organizationnal Units  :
 
 <img width="503" height="442" alt="image" src="https://github.com/user-attachments/assets/97a9705c-e65f-4c9d-976b-a0847ef35b0f" />
 
-<img width="495" height="430" alt="image" src="https://github.com/user-attachments/assets/a7867e6d-1718-422a-af3c-f93473857806" />
+<img width="430" height="381" alt="image" src="https://github.com/user-attachments/assets/0d288a5d-a877-4059-95c8-621f22c37f60" />
 
 We create a user in your name in the OU users
 
@@ -232,6 +232,20 @@ We can go in services.mcs with windows+r in standart and we start Workstation to
 In sysdm.cpl, on click on change and under Member of we put the domain-name
 
 <img width="744" height="539" alt="image" src="https://github.com/user-attachments/assets/c0350ef2-581b-4c90-bc37-676611aba45a" />
+
+<img width="292" height="153" alt="image" src="https://github.com/user-attachments/assets/8c2fe221-2124-4d8f-9fbf-cc0e78a33657" />
+
+In the DC on Tools Active Directory Users and Computers, drag the computer CLI01 in the OU Computers created before
+
+<img width="748" height="510" alt="image" src="https://github.com/user-attachments/assets/60327cd0-fe89-4e95-97a5-0e9e5e4a475c" />
+
+Now, we can connect with ons new user created before 
+
+<img width="616" height="277" alt="image" src="https://github.com/user-attachments/assets/a62e2ad2-9a73-498c-813b-99832052623a" />
+
+## Domain Management
+
+
 
 
 
@@ -271,6 +285,8 @@ When the VM retarted the Network card was desactived. For this, we have search n
 
 We have so installed de VirtIO driver
 <img width="892" height="472" alt="image" src="https://github.com/user-attachments/assets/4c575b97-e3fd-4634-8b0b-7699cf5a1044" />
+
+The DC can't ping 10.3.0.254. To resolve this problem, we have delete the vmnets.30 that was configure on labs 1 and change the bridge of the VM in vmNet and not migration. We have also add the tag 30 for the DC and 31 for the CLI.
 
 
 
