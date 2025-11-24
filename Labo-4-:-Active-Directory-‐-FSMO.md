@@ -7,6 +7,33 @@ group 3
 Participating students :  Pierrard Marie, Macedon Raisa, SCHOONYANS Ann-Lore
 
 ## FSMO
+
+The DC in charge of the Schema master role is shutted down .
+
+### Procedure
+
+1. Identify the domain name of the machine that hold the FSMO.
+
+`netdom query fsmo` will show every FSMO and emplcaements.
+
+<img width="444" height="149" alt="image" src="https://github.com/user-attachments/assets/c9b5b89d-0de1-4669-a257-6ca4edbb721d" />
+
+Openning ADSI in cmd `adsiedit.msc`
+
+<img width="262" height="252" alt="image" src="https://github.com/user-attachments/assets/6cc90499-c393-40a0-8a11-f6f865592553" />
+
+By connecting to 
+
+<img width="472" height="454" alt="image" src="https://github.com/user-attachments/assets/f0c2b08a-a658-4e4b-ad2e-43d4e50a5ee5" />
+
+<img width="664" height="190" alt="image" src="https://github.com/user-attachments/assets/265b2dc2-a854-4b0c-97e7-1563b09d4a80" />
+
+<img width="681" height="304" alt="image" src="https://github.com/user-attachments/assets/6a2274f2-ae34-4a63-b8d5-b4280d3e6d63" />
+
+
+
+
+
 ## Domain Naming Master
 ## RID Master
 ## PDC Emulator
