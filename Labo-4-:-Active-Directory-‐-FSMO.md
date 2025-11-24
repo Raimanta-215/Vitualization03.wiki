@@ -1,4 +1,4 @@
-# Labo 4 :Active Directory - FSMO
+# Labo 4 : Active Directory - FSMO
 
 date : 24/11/2025
 
