@@ -6,7 +6,7 @@ group 3
 
 Participating students :  Pierrard Marie, Macedon Raisa, SCHOONYANS Ann-Lore
 
-## FSMO
+## [FSMO](https://www.it-connect.fr/chapitres/les-cinq-roles-fsmo/)
 
 The DC in charge of the Schema master role is shutted down .
 
@@ -47,18 +47,44 @@ We will comlete with dummy data.
 
 
 
-## Domain Naming Master
-
-<img width="747" height="567" alt="image" src="https://github.com/user-attachments/assets/03b9e8cb-da7d-4934-8806-4fa627678d03" />
+## [Domain Naming Master](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/85d74800-b62d-48ad-84f5-ed2dec749485)
 
 ### Questions
 • What do you see?
+
+Adding a new domain will show an error that the server is unavailable.
+
 • Why does the creation of the new domain fail?
+
+The Domain Naming Master will ensure that in the forest, the domain name does not repete its self, it ensures unicity. Without connectivity, it is impossible to make changes on the forest structure.
+
 • Write down the steps and results observed.
 
-## RID Master
+By using the Active Directory Domain and Trust we will add an [UPN](https://woshub.com/configure-userprincipalname-upn-suffixes-active-directory/) (UserPrincipalName) suffixe, using the same role as for domain creation.
+
+<img width="747" height="567" alt="image" src="https://github.com/user-attachments/assets/03b9e8cb-da7d-4934-8806-4fa627678d03" />
+
+> As we used one DC, the server is talking to its self, so we were able to add a new UPN
+
+## [RID Master](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/d142a27c-65fb-49c9-9e4b-6ede5f226c8a)
+
+
+### Questions
+• What do you see?
+
+We were able to make several users.
+
+• Why might new users fail to create?
+
+Even without connectivity, the FSMO has a cache pool of RID. A failure can appear when this pool is full and the server is still offline.
+
+• Write down the steps and results observed
+
+We made several users as following.
 
 <img width="593" height="471" alt="image" src="https://github.com/user-attachments/assets/15900b81-9d6e-437b-95ae-81eda0a8b81b" />
+
+On a user, we can access its rId (property -> attribute editor). We can see that the users have rId using the next number available starting with usualy with 1000.
 
 <img width="307" height="416" alt="image" src="https://github.com/user-attachments/assets/ac7d190a-7e44-40c8-83cf-3d97c7de9c8e" />
 
@@ -66,20 +92,29 @@ We will comlete with dummy data.
 
 
 
+
+## [PDC Emulator](https://windowstechno.com/primary-domain-controllerpdc-emulator/)
+
 ### Questions
 • What do you see?
-• Why might new users fail to create?
-• Write down the steps and results observed
 
+The password can not be changed. The user might not be able to connect with the new password.
 
+• Why might password changes fail?
 
-## PDC Emulator
+There is no instant failure displayed. However, if there are changes made while the server is offline, updates are not possible in the whole network. 
 
-Here we will simulate the shutdown by disconnecting the DC of the network.
+• Write down the steps and results observed.
+
+1. Here we will simulate the shutdown by disconnecting the DC of the network.
 
 <img width="681" height="304" alt="image" src="https://github.com/user-attachments/assets/6a2274f2-ae34-4a63-b8d5-b4280d3e6d63" />
 
+2. We will change the password of an user.
+
 <img width="325" height="188" alt="image" src="https://github.com/user-attachments/assets/314d483c-d927-439d-934e-921738859540" />
+
+3. While trying to connect on the user, it will show that the password is not correct, and could maybe still connect with the old password stored in the local memory.
 
 <img width="338" height="400" alt="image" src="https://github.com/user-attachments/assets/5cdb7e9f-3988-46ac-9e0d-8029bb7f4eb5" />
 
@@ -87,15 +122,7 @@ Here we will simulate the shutdown by disconnecting the DC of the network.
 
 
 
-
-
-### Questions
-• What do you see?
-• Why might password changes fail?
-• Write down the steps and results observed.
-
-
-## Infrastructure Master
+## [Infrastructure Master](https://windowstechno.com/infrastructure-master-im/)
 
 ### Questions
 • What do you see?
