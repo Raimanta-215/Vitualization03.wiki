@@ -28,7 +28,11 @@ user test, pswd test, rootPswd test
 
 ### Debian installations 
 
-<img width="1486" height="390" alt="image" src="https://github.com/user-attachments/assets/a9ae8798-a6ce-4b4d-a65a-dbe340274f97" />
+As we wanted to install Debian , the mirror image is not founded which unables us to continue the lab...
+
+<img width="1486" height="390" alt="image" src="https://github.com/user-attachments/assets/a9ae8798-a6ce-4b4d-a65a-dbe340274f97" />µ
+
+We thought it was be cause of a misconfiguration of the lan but it still didn't change anything.
  
 <img width="482" height="236" alt="image" src="https://github.com/user-attachments/assets/37329b20-a19b-4162-b351-aff81d44efb4" />
 
