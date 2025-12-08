@@ -17,12 +17,16 @@ VM on Debian
 
 ### DEBIAN config 
 ```bash
-ip 10.3.0.103/24
+ip 10.3.0.53/24 -> DHCP
 gateway 10.3.0.254
 DNS 10.3.0.254
+domain lab.ephec-ti.be
 
 user test, pswd test, rootPswd test
 ```
+
+<img width="1408" height="431" alt="image" src="https://github.com/user-attachments/assets/ab2440bb-13c5-43cb-b280-629efc69c44a" />
+
 
 # Problems encountered
 
@@ -35,6 +39,27 @@ As we wanted to install Debian , the mirror image is not founded which unables u
 We thought it was be cause of a misconfiguration of the lan but it still didn't change anything.
  
 <img width="482" height="236" alt="image" src="https://github.com/user-attachments/assets/37329b20-a19b-4162-b351-aff81d44efb4" />
+
+The bridge must have been on vmNet to access inetrnet, not on migration
+
+
+### Debian updating
+As we can see, the network is well configured as we have an IP provided by DHCP.
+<img width="1927" height="270" alt="image" src="https://github.com/user-attachments/assets/6c09f3a5-039e-480f-8bc3-519bfc4d9b5e" />
+
+By trying to diagnose the problem, it seems that the WAN has no internet access.
+
+<img width="1072" height="952" alt="image" src="https://github.com/user-attachments/assets/4af6c2b4-281e-4368-ab8d-9cd52ea4ab37" />
+
+In the was config we see an type mistake , the gateway was not good.
+
+<img width="1588" height="372" alt="image" src="https://github.com/user-attachments/assets/f971ca43-5527-4f05-99c1-529fe8d9e11d" />
+
+By changing to the right one, we see now that the WAN can ping . So is our VM.
+ 
+<img width="967" height="355" alt="image" src="https://github.com/user-attachments/assets/ad5859be-9515-43ab-bc61-9fcfd0758110" />
+
+<img width="854" height="317" alt="image" src="https://github.com/user-attachments/assets/7c4543a6-e281-4e4d-acfb-3413b021bd62" />
 
 
 
