@@ -27,6 +27,11 @@ user test, pswd test, rootPswd test
 
 <img width="1408" height="431" alt="image" src="https://github.com/user-attachments/assets/ab2440bb-13c5-43cb-b280-629efc69c44a" />
 
+### LibreNMS
+
+It needs un web server, database, PHP and SNMP
+
+
 
 # Problems encountered
 
@@ -34,7 +39,7 @@ user test, pswd test, rootPswd test
 
 As we wanted to install Debian , the mirror image is not founded which unables us to continue the lab...
 
-<img width="1486" height="390" alt="image" src="https://github.com/user-attachments/assets/a9ae8798-a6ce-4b4d-a65a-dbe340274f97" />µ
+<img width="1486" height="390" alt="image" src="https://github.com/user-attachments/assets/a9ae8798-a6ce-4b4d-a65a-dbe340274f97" />
 
 We thought it was be cause of a misconfiguration of the lan but it still didn't change anything.
  
@@ -61,5 +66,8 @@ By changing to the right one, we see now that the WAN can ping . So is our VM.
 
 <img width="854" height="317" alt="image" src="https://github.com/user-attachments/assets/7c4543a6-e281-4e4d-acfb-3413b021bd62" />
 
+The update is working base on this sources change in `/etc/apt/sources.list`. Update made with `apt-get update`
+
+<img width="979" height="261" alt="image" src="https://github.com/user-attachments/assets/c2d5f4ce-b9ed-44b2-9e98-441dd9011168" />
 
 
