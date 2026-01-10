@@ -19,6 +19,14 @@ There will be an error message showing that it could not make a new attribute.
 
 It has a conflict preventions on the data base (the Schema). If two admin try to define a new attribute, it can corrupt the data base structure. While the admin is offline, the validation cannot be done and in order to prtect the integrity of the Active Directory, so the writing is blocked.
 
+
+### Prerequisite
+
+The second AD is part of a domain under the fort .
+
+<img width="695" height="364" alt="image" src="https://github.com/user-attachments/assets/a0e24fec-a442-4096-aa0c-56de97457bc5" />
+
+
 ### Procedure
 
 1. Identify the domain name of the machine that hold the FSMO.
