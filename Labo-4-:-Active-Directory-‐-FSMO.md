@@ -24,8 +24,7 @@ It has a conflict preventions on the data base (the Schema). If two admin try to
 
 The second AD is part of a domain under the fort .
 
-<img width="695" height="364" alt="image" src="https://github.com/user-attachments/assets/a0e24fec-a442-4096-aa0c-56de97457bc5" />
-
+<img width="688" height="410" alt="image" src="https://github.com/user-attachments/assets/9ffa2651-1a20-44b2-bb7d-069b167cadd8" />
 
 ### Procedure
 
