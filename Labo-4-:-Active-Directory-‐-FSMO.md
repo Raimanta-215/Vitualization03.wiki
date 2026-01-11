@@ -32,7 +32,7 @@ The second AD is part of a domain under the fort .
 
 `netdom query fsmo` will show every FSMO and emplcaements.
 
-<img width="444" height="149" alt="image" src="https://github.com/user-attachments/assets/c9b5b89d-0de1-4669-a257-6ca4edbb721d" />
+<img width="652" height="203" alt="image" src="https://github.com/user-attachments/assets/2f1f60e2-a43f-43d9-8478-e9a6aefcf095" />
 
 2. Openning ADSI in cmd `adsiedit.msc`
 
