@@ -93,8 +93,6 @@ The creation of new security principals (like users or groups) requires the allo
 
 Changing the domain to simulate two AD for the same domain.
 
-<img width="593" height="471" alt="image" src="https://github.com/user-attachments/assets/15900b81-9d6e-437b-95ae-81eda0a8b81b" />
-
 Now we have access to the user on this domain.
 
 <img width="664" height="276" alt="image" src="https://github.com/user-attachments/assets/87f41f46-d0f8-4175-af8e-3bc5e58ef24a" />
@@ -103,7 +101,7 @@ Now we simulate a failure on the first AD.
 
 <img width="213" height="66" alt="image" src="https://github.com/user-attachments/assets/52232a3c-5ad9-43f1-846b-47fc30b91048" />
 
-
+We can see that the software has difficulties and tend to fail any action.As the second AC is not allowed to write on the Rid master.
 
 
 ## [PDC Emulator](https://windowstechno.com/primary-domain-controllerpdc-emulator/)
@@ -127,11 +125,10 @@ There is no instant failure displayed. However, if there are changes made while 
 
 <img width="325" height="188" alt="image" src="https://github.com/user-attachments/assets/314d483c-d927-439d-934e-921738859540" />
 
+<img width="629" height="234" alt="image" src="https://github.com/user-attachments/assets/38c2b07f-44fc-4064-b00c-f16891ddd3dc" />
+
+
 3. While trying to connect on the user, it will show that the password is not correct, and could maybe still connect with the old password stored in the local memory.
-
-<img width="338" height="400" alt="image" src="https://github.com/user-attachments/assets/5cdb7e9f-3988-46ac-9e0d-8029bb7f4eb5" />
-
-<img width="462" height="395" alt="image" src="https://github.com/user-attachments/assets/4eaf6b45-20fd-4e32-8766-ea6472641e13" />
 
 
 
@@ -141,6 +138,16 @@ There is no instant failure displayed. However, if there are changes made while 
 • What do you see?
 • Why might references to moved objects not be updated correctly?
 • Write down the steps and results observed
+
+Back to the second domain of the fort, we tray to make a new group.
+
+<img width="625" height="591" alt="image" src="https://github.com/user-attachments/assets/eafd278c-bdbe-40ed-9299-8f62bd7f44ee" />
+
+In this groupe we will try to add an user from the other domain. When searching there is no result if the connexion is cut.
+
+<img width="985" height="747" alt="image" src="https://github.com/user-attachments/assets/cd7c8fd9-bcc8-4d90-9f15-1a923a015e69" />
+
+
 
 ## Failover
 
