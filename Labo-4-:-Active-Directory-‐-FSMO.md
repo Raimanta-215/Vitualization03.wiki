@@ -103,6 +103,11 @@ Now we simulate a failure on the first AD.
 
 We can see that the software has difficulties and tend to fail any action.As the second AC is not allowed to write on the Rid master.
 
+Even though each server has its own Rid Master, their are specific for a specific domain.
+
+<img width="473" height="194" alt="image" src="https://github.com/user-attachments/assets/5d5cdd75-f947-4a80-8062-65f67d210af8" />
+
+
 
 ## [PDC Emulator](https://windowstechno.com/primary-domain-controllerpdc-emulator/)
 
@@ -155,17 +160,59 @@ In this groupe we will try to add an user from the other domain. When searching 
 
 1.What are the impacts of each FSMO role crashing?
 
-The Domain Naming Master controls domain creation, and its failure blocks any new domain from joining the forest. 
+FSMO Role | Test Performed | Observation / Error Message | Explanation
+-- | -- | -- | --
+Schema Master | Attempted to create a new attribute in ADSI Edit. | Error: "The current user cannot create any objects... due to security/other constraints." | The Schema partition is read-only because the Schema Master is unreachable.
+Domain Naming Master | Attempted to add a new UPN Suffix in Domains and Trusts. | Error: "Windows cannot update the UPN suffixes... The RPC server is unavailable." | Adding domain-wide identifiers requires validation from the Naming Master, which is offline.
+RID Master | Attempted to create a new User in ADUC. | The "New > User" option is missing or the operation fails. | The DC cannot allocate a new Security ID (RID) without contacting the RID Master.
+PDC Emulator | Attempted to reset a user password. | Error: "The server is not operational" or console freeze/crash. | Password updates are prioritized to the PDC. Without it, immediate updates fail.
+Infrastructure Master | Attempted to add a user from Parent Domain to a Group in Child Domain. | Error during "Check Names": Server unavailable / Authentication failure. | The Infrastructure Master cannot contact the foreign domain to create the phantom reference (link) for the user.
 
-The Schema Master manages schema updates, and its failure prevents any modification to the Active Directory schema. 
 
-The RID Master provides RID numbers to domain controllers, and its failure stops new objects from being created once the local RID pools run out. 
-
-The PDC Emulator handles time synchronization, password changes, and several critical authentication processes, and its failure causes login issues, GPO problems, and time drift in the domain. 
-
-The Infrastructure Master updates cross-domain group information, and its failure produces outdated group memberships in multi-domain environments.
 
 
 2. What strategies could you put in place to minimize these impacts in an organization?
 
-To reduce these impacts, we can deploy several domain controllers to ensure redundancy. The admin create regular system state backups to recover quickly after a failure. The monitoring tools detect replication errors and alert the team when a domain controller becomes unhealthy. We places the PDC Emulator on a highly reliable server to avoid major authentication problems. We prepare clear procedures to transfer or seize FSMO roles when a server becomes unavailable. The admin also avoid placing the Infrastructure Master on a Global Catalog server unless all domain controllers are configured as Global Catalogs.
+To reduce these impacts, we can deploy several domain controllers to ensure redundancy. The admin create regular system state backups to recover quickly after a failure. The monitoring tools detect replication errors and alert the team when a domain controller becomes unhealthy. We places the PDC Emulator on a highly reliable server to avoid major authentication problems. We prepare clear procedures to transfer or seize FSMO roles when a server becomes unavailable. 
+
+You first have to login in as the FORMATION\Administator to have to rights 
+
+1. RID, PDC, and Infrastructure Masters:
+
+   Must change the domain on the one who failed.
+
+<img width="412" height="170" alt="image" src="https://github.com/user-attachments/assets/fd884b22-2c2d-442f-ae08-50de10035b19" />
+
+<img width="812" height="366" alt="image" src="https://github.com/user-attachments/assets/1d7af516-5825-4436-b0e9-50942748f429" />
+
+
+
+
+    Open Active Directory Users and Computers.
+    Right-click the domain name > Operations Masters.
+
+<img width="384" height="270" alt="image" src="https://github.com/user-attachments/assets/668cfe1c-8ed3-4c49-8500-9f05c419f33d" />
+
+    Go through each tab (RID, PDC, Infrastructure) and click Change.
+
+**ISSUES**
+
+<img width="969" height="591" alt="image" src="https://github.com/user-attachments/assets/30045449-1af5-4a4e-9e6b-fa0e504126e4" />
+
+
+
+2. Domain Naming Master:
+
+Open CLI on the second server Test and seize the FSMO from the first server that failed.
+
+<img width="1152" height="302" alt="image" src="https://github.com/user-attachments/assets/feb55839-e939-4160-b8e0-a28975bd6b67" />
+
+3. Schema Master (Complex):
+
+    Run regsvr32 schmmgmt.dll in CMD to register the DLL.
+
+    Open MMC (mmc.exe) and add the Active Directory Schema snap-in.
+
+    Right-click "Active Directory Schema" > Operations Masters.
+
+    Click Change.
