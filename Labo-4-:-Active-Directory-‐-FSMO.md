@@ -6,6 +6,12 @@ group 3
 
 Participating students :  Pierrard Marie, Macedon Raisa, SCHOONYANS Ann-Lore
 
+
+## Prerequisite
+
+The second AD is part of a domain under the fort .
+
+<img width="688" height="410" alt="image" src="https://github.com/user-attachments/assets/9ffa2651-1a20-44b2-bb7d-069b167cadd8" />
 ## [FSMO](https://www.it-connect.fr/chapitres/les-cinq-roles-fsmo/)
 
 The DC in charge of the Schema master role is shutted down .
@@ -20,11 +26,7 @@ There will be an error message showing that it could not make a new attribute.
 It has a conflict preventions on the data base (the Schema). If two admin try to define a new attribute, it can corrupt the data base structure. While the admin is offline, the validation cannot be done and in order to prtect the integrity of the Active Directory, so the writing is blocked.
 
 
-### Prerequisite
 
-The second AD is part of a domain under the fort .
-
-<img width="688" height="410" alt="image" src="https://github.com/user-attachments/assets/9ffa2651-1a20-44b2-bb7d-069b167cadd8" />
 
 ### Procedure
 
@@ -40,17 +42,15 @@ The second AD is part of a domain under the fort .
 
 By connecting to the Schema master 
 
-<img width="472" height="454" alt="image" src="https://github.com/user-attachments/assets/f0c2b08a-a658-4e4b-ad2e-43d4e50a5ee5" />
+<img width="596" height="620" alt="image" src="https://github.com/user-attachments/assets/ee6356dd-337f-412e-8443-9bd99f0768f8" />
 
 <img width="664" height="190" alt="image" src="https://github.com/user-attachments/assets/265b2dc2-a854-4b0c-97e7-1563b09d4a80" />
 
-We will comlete with dummy data.
 
-<img width="499" height="433" alt="image" src="https://github.com/user-attachments/assets/a2479989-fb95-4aec-bea0-58cf261965b5" />
+3. The error will show that the DC in enable to create the new Object.
+It appears because the only one to have rights to the Schema master is the first server as showed earlier. The access to the system strcuture is available in only read mode.
 
-3. The error will show that the DC in enable to create the new attribute.
-
-<img width="429" height="217" alt="image" src="https://github.com/user-attachments/assets/6a7eab83-52e5-4f63-8312-b7e666981098" />
+<img width="638" height="239" alt="image" src="https://github.com/user-attachments/assets/50d49f17-732f-4093-a6d5-3bb5c8396100" />
 
 
 
@@ -71,7 +71,9 @@ By using the Active Directory Domain and Trust we will add an [UPN](https://wosh
 
 <img width="747" height="567" alt="image" src="https://github.com/user-attachments/assets/03b9e8cb-da7d-4934-8806-4fa627678d03" />
 
-> As we used one DC, the server is talking to its self, so we were able to add a new UPN
+<img width="648" height="229" alt="image" src="https://github.com/user-attachments/assets/1309e277-3b85-487c-a369-49ff25bcbd3a" />
+
+An arror occures because the Domain Naming Master is still in charge of the first server and it is impossible for the second one to take rights.
 
 ## [RID Master](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/d142a27c-65fb-49c9-9e4b-6ede5f226c8a)
 
