@@ -26,8 +26,6 @@ There will be an error message showing that it could not make a new attribute.
 It has a conflict preventions on the data base (the Schema). If two admin try to define a new attribute, it can corrupt the data base structure. While the admin is offline, the validation cannot be done and in order to prtect the integrity of the Active Directory, so the writing is blocked.
 
 
-
-
 ### Procedure
 
 1. Identify the domain name of the machine that hold the FSMO.
@@ -47,8 +45,10 @@ By connecting to the Schema master
 <img width="664" height="190" alt="image" src="https://github.com/user-attachments/assets/265b2dc2-a854-4b0c-97e7-1563b09d4a80" />
 
 
+
 3. The error will show that the DC in enable to create the new Object.
 It appears because the only one to have rights to the Schema master is the first server as showed earlier. The access to the system strcuture is available in only read mode.
+
 
 <img width="638" height="239" alt="image" src="https://github.com/user-attachments/assets/50d49f17-732f-4093-a6d5-3bb5c8396100" />
 
@@ -81,23 +81,27 @@ An arror occures because the Domain Naming Master is still in charge of the firs
 ### Questions
 • What do you see?
 
-We were able to make several users.
+When attempting to create a new user in the target domain while the RID Master is offline, the Active directory users and computers is crashing. The domain controller is unreachable.
 
 • Why might new users fail to create?
 
-Even without connectivity, the FSMO has a cache pool of RID. A failure can appear when this pool is full and the server is still offline.
+The creation of new security principals (like users or groups) requires the allocation of a unique Relative ID (RID) from the RID Master. Since the Domain Controller holding the RID Master role is offline (disconnected), the management console cannot contact it to request a new RID or validate the creation.
 
 • Write down the steps and results observed
 
-We made several users as following.
+<img width="526" height="120" alt="image" src="https://github.com/user-attachments/assets/b21b9e46-1e3c-4115-a8c2-b32fa221896b" />
+
+Changing the domain to simulate two AD for the same domain.
 
 <img width="593" height="471" alt="image" src="https://github.com/user-attachments/assets/15900b81-9d6e-437b-95ae-81eda0a8b81b" />
 
-On a user, we can access its rId (property -> attribute editor). We can see that the users have rId using the next number available starting with usualy with 1000.
+Now we have access to the user on this domain.
 
-<img width="307" height="416" alt="image" src="https://github.com/user-attachments/assets/ac7d190a-7e44-40c8-83cf-3d97c7de9c8e" />
+<img width="664" height="276" alt="image" src="https://github.com/user-attachments/assets/87f41f46-d0f8-4175-af8e-3bc5e58ef24a" />
 
-<img width="304" height="416" alt="image" src="https://github.com/user-attachments/assets/d53d3163-3448-4d3d-9771-67c2d4854ca7" />
+Now we simulate a failure on the first AD. 
+
+<img width="213" height="66" alt="image" src="https://github.com/user-attachments/assets/52232a3c-5ad9-43f1-846b-47fc30b91048" />
 
 
 
