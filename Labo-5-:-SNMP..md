@@ -29,7 +29,16 @@ user test, pswd test, rootPswd test
 
 ### LibreNMS
 
-It needs un web server, database, PHP and SNMP
+It needs un web server, database, PHP and SNMP mainly. Though, all dependencies are still necessary.
+
+```bash
+apt update
+apt install acl curl composer fping git graphviz imagemagick mariadb-client \
+mariadb-server mtr-tiny nginx-full nmap php-cli php-curl php-fpm php-gd \
+php-gmp php-json php-mbstring php-mysql php-snmp php-xml php-zip \
+python3-dotenv python3-pymysql python3-redis python3-setuptools \
+python3-systemd python3-pip rrdtool snmp snmpd whois
+```
 
 
 
