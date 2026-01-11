@@ -197,6 +197,9 @@ You first have to login in as the FORMATION\Administator to have to rights
 
 **ISSUES**
 
+Issue happenened when still connected to TEST\Administrator.
+Have to switch to FORMATION\Administrator to get the rights.
+
 <img width="969" height="591" alt="image" src="https://github.com/user-attachments/assets/30045449-1af5-4a4e-9e6b-fa0e504126e4" />
 
 
