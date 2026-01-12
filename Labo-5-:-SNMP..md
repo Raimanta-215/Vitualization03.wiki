@@ -29,17 +29,23 @@ user test, pswd test, rootPswd test
 
 ### LibreNMS
 
-It needs un web server, database, PHP and SNMP mainly. Though, all dependencies are still necessary.
+It needs un web server, database, PHP and SNMP mainly. We will use dokcer to launch all the services including lebrianms
 
 ```bash
 apt update
-apt install acl curl composer fping git graphviz imagemagick mariadb-client \
-mariadb-server mtr-tiny nginx-full nmap php-cli php-curl php-fpm php-gd \
-php-gmp php-json php-mbstring php-mysql php-snmp php-xml php-zip \
-python3-dotenv python3-pymysql python3-redis python3-setuptools \
-python3-systemd python3-pip rrdtool snmp snmpd whois
+apt install docker.io docker-compose
+
+cd /opt
+git clone https://github.com/librenms/docker.git librenms-docker
+
+cd /opt/librenms-docker/examples/compose
+docker-compose up -d
 ```
 
+Now you can access it through the web interface.
+
+
+<img width="1071" height="866" alt="image" src="https://github.com/user-attachments/assets/16dca226-3c01-4225-83ff-6e6b3e6a975d" />
 
 
 # Problems encountered
