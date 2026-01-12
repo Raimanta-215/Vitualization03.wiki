@@ -83,6 +83,22 @@ We have to add the server as a Device.
 
 <img width="496" height="448" alt="image" src="https://github.com/user-attachments/assets/30df65fc-7c3f-4427-9d30-987bc19fc076" />
 
+In the section ALL devices , we can see our server.
+
+<img width="1056" height="220" alt="image" src="https://github.com/user-attachments/assets/9919d5ff-37bd-4b92-b519-051f0b103c7b" />
+
+To see the SNMP on port 161 trafic, we will use tcmpdump.
+
+```bash
+tcpdump -i any -n -v port 161
+```
+As we can see our Monitoring server on 10.3.0.53 is sending a GetBulk as a question to the Windows Server on 10.3.0.10 who send  GetResponse.
+
+<img width="1152" height="118" alt="image" src="https://github.com/user-attachments/assets/621aec0d-5106-4cff-83b9-f4a0a9783d32" />
+
+
+
+
 
 # Problems encountered
 
