@@ -16,6 +16,17 @@ The second AD is part of a domain under the fort .
 
 The DC in charge of the Schema master role is shutted down .
 
+**ISSUES**
+
+the internet connexion may fail due to missing virtio pilot.
+
+<img width="367" height="537" alt="image" src="https://github.com/user-attachments/assets/1271f2ea-eae0-42a4-bfec-1d8b6aa82e66" />
+
+Update it by choosing the right folder from the virtio disk.
+
+<img width="555" height="238" alt="image" src="https://github.com/user-attachments/assets/477fd9be-6cdb-4d32-a22c-3424fef5949e" />
+
+
 ### Questions
 • What do you see?
 
