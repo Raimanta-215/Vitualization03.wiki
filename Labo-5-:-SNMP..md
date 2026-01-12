@@ -56,13 +56,17 @@ Then choose YES on the instruction.
 docker exec --user librenms -it librenms php artisan config:clear
 docker exec --user librenms -it librenms php artisan cache:clear
 ```
-<img width="275" height="165" alt="image" src="https://github.com/user-attachments/assets/13de809a-9c3a-4d2d-b52c-6ca33c436651" />
+
 
 ## Windows server monitoring 
 
-on the first Windows server, we will add SNMP features so it can allow communication with the Monitor.
+On the first Windows server, we will add SNMP features so it can allow communication with the Monitor.
 
-<img width="574" height="542" alt="image" src="https://github.com/user-attachments/assets/fc28c788-45a7-4803-b878-aaea8a8dfdd1" />
+<img width="574" height="542" alt="image" src="https://github.com/user-attachments/assets/a510491b-3551-40a1-96d9-d6260633d7fe" />
+
+Do not change any role, only feature.
+
+In services.msc, we have to configurate the SNMP.
 
 
 # Problems encountered
