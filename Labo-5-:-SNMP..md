@@ -47,13 +47,22 @@ Now you can access it through the web interface, finish installation and log in.
 
 <img width="1071" height="866" alt="image" src="https://github.com/user-attachments/assets/16dca226-3c01-4225-83ff-6e6b3e6a975d" />
 
-In case the site show "419 page expired"
+In case the site show "419 page expired" you have to generate a security key. Restart the browser to get rid of the cookies.
 
 ```bash
 docker exec --user librenms -it librenms php artisan key:generate
+Then choose YES on the instruction.
+
+docker exec --user librenms -it librenms php artisan config:clear
+docker exec --user librenms -it librenms php artisan cache:clear
 ```
+<img width="275" height="165" alt="image" src="https://github.com/user-attachments/assets/13de809a-9c3a-4d2d-b52c-6ca33c436651" />
 
+## Windows server monitoring 
 
+on the first Windows server, we will add SNMP features so it can allow communication with the Monitor.
+
+<img width="574" height="542" alt="image" src="https://github.com/user-attachments/assets/fc28c788-45a7-4803-b878-aaea8a8dfdd1" />
 
 
 # Problems encountered
