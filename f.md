@@ -1,3 +1,4 @@
+# Accès AD
 
 ## 1. Vérification des permissions de Partage (Share)
 Le partage est la première barrière réseau. Si le partage est en "Lecture seule", personne ne pourra écrire, même avec des droits NTFS complets.
@@ -40,3 +41,38 @@ Pour chaque utilisateur, le droit final est le résultat le plus restrictif entr
 
 ---
 **Note :** Si un utilisateur appartient à un groupe qui a "Refuser" (Deny), ce droit l'emporte sur toutes les autres autorisations.
+
+# Chemin DFS
+
+## 2. Réponse à la Question
+
+Le partage `\\DC\cours` est publié sous le chemin DFS (UNC) suivant :
+**`\\local\cours`**
+
+---
+
+## 3. Étapes de Vérification (Procédure)
+
+Pour trouver ou confirmer cette réponse sur la machine virtuelle, suivez ces étapes :
+
+### Étape 1 : Accès aux outils d'administration
+1. Connectez-vous sur le serveur **DC1** avec le compte `Administrator`.
+2. Ouvrez le **Server Manager** (Gestionnaire de serveur).
+3. Allez dans le menu **Tools** (Outils) en haut à droite.
+4. Sélectionnez **DFS Management** (Gestion du système de fichiers distribués).
+
+### Étape 2 : Consultation de l'Espace de Noms (Namespace)
+1. Dans la console DFS, développez l'arborescence : `Namespaces` -> `\\local\cours`.
+2. Cliquez sur le dossier nommé **cours**.
+3. Dans l'onglet **Folder Targets** (Cibles du dossier) en bas, vous verrez que ce chemin virtuel pointe directement vers le serveur physique : `\\DC\cours`.
+
+### Étape 3 : Test de connectivité UNC
+1. Ouvrez un explorateur de fichiers (Win + E).
+2. Dans la barre d'adresse, tapez le chemin logique : `\\local\cours`.
+3. Validez : vous devez accéder au contenu du dossier situé physiquement sur DC.
+
+---
+
+## 4. Concepts Clés
+- **Abstraction :** Le chemin DFS permet aux utilisateurs d'accéder aux fichiers via le nom du domaine (`\\local`) au lieu du nom spécifique d'un serveur (`\\DC`).
+- **Haute Disponibilité :** Si le partage était répliqué sur un autre serveur (ex: DC2), le chemin UNC resterait identique pour l'utilisateur final.
