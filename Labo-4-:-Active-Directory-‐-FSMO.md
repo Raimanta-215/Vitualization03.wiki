@@ -12,6 +12,7 @@ Participating students :  Pierrard Marie, Macedon Raisa, SCHOONYANS Ann-Lore
 The second AD is part of a domain under the fort .
 
 <img width="688" height="410" alt="image" src="https://github.com/user-attachments/assets/9ffa2651-1a20-44b2-bb7d-069b167cadd8" />
+
 ## [FSMO](https://www.it-connect.fr/chapitres/les-cinq-roles-fsmo/)
 
 The DC in charge of the Schema master role is shutted down .
