@@ -42,7 +42,7 @@ cd /opt/librenms-docker/examples/compose
 docker-compose up -d
 ```
 
-Now you can access it through the web interface.
+Now you can access it through the web interface, finish installation and log in.
 
 
 <img width="1071" height="866" alt="image" src="https://github.com/user-attachments/assets/16dca226-3c01-4225-83ff-6e6b3e6a975d" />
