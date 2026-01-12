@@ -47,6 +47,14 @@ Now you can access it through the web interface, finish installation and log in.
 
 <img width="1071" height="866" alt="image" src="https://github.com/user-attachments/assets/16dca226-3c01-4225-83ff-6e6b3e6a975d" />
 
+In case the site show "419 page expired"
+
+```bash
+docker exec --user librenms -it librenms php artisan key:generate
+```
+
+
+
 
 # Problems encountered
 
