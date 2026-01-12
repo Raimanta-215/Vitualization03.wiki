@@ -68,6 +68,21 @@ Do not change any role, only feature.
 
 In services.msc, we have to configurate the SNMP.
 
+<img width="808" height="574" alt="image" src="https://github.com/user-attachments/assets/3cd1dbab-63ca-4a63-bf7a-eac199d8b894" />
+
+<img width="414" height="450" alt="image" src="https://github.com/user-attachments/assets/da033419-c27d-4689-b555-768ad5c855a6" />
+
+<img width="364" height="314" alt="image" src="https://github.com/user-attachments/assets/605861ca-97df-47a7-9aea-94ecd04a6374" />
+
+Restart service if needed.
+
+We have to add the server as a Device.
+
+<img width="498" height="439" alt="Capture d&#39;écran 2026-01-12 031344" src="https://github.com/user-attachments/assets/0ef87744-7e32-441c-b43d-a64e99d18c28" />
+
+
+<img width="496" height="448" alt="image" src="https://github.com/user-attachments/assets/30df65fc-7c3f-4427-9d30-987bc19fc076" />
+
 
 # Problems encountered
 
