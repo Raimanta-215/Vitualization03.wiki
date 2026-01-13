@@ -3,7 +3,7 @@
 
 2:C'est quoi le PDC et comment changer de DC, qu'est ce qu'il fait s'il est KO
 
-
+c'est un role FSMO d'active directory, 
 
 
 3: modifier policies d'un password
@@ -29,6 +29,38 @@ Simplement créer une VLAN
 
 5: AD, ajouter un DC
 
+* il faut une IP statique
+* que tu dois mettre les roles
+* Mettre le DNS pour l'autre DC si tu join un domaine
+* en question supp elle m'a demandé si y avait des contraintes et donc faut parler des versions qui doivent être égale ou supérieure à celle définie pour la forêt
+
 
 6: Qu'est ce que c'est la SAN
 
+Storage Area Network. Un réseau dédié à haute vitesse qui connecte les serveurs aux dispositifs de stockage, offrant un accès au niveau des blocs.
+
+7: LVM --> logicial volume manager, un outil de gestion de partitions sous linux qui offre plus de flexibilité que le partitionnement traditionnel 
+
+cluster --> groupe hyperviseur connecté fonctionnant comme une seule entite pour offrir la haute disponibilité, l'équillibrage de charge et gestion centraliser
+
+8: Changer le RID de serveur + expliquer son utilité
+
+RID master --> sert a attribuer des id uniques aux objects du domaine
+utilisateur, groupe, ordi
+
+chaque object AD possède un SID = SID du domaine + RID
+ 
+Sans RID, on ne peut plus créer de nouveaux objets dans le domaine.
+
+Le RID Master :
+
+* Distribue des plages de RID aux autres DC
+* Garantit l’unicité des SID dans le domaine
+* Évite les conflits d’identifiants
+
+qu'un seul RID par domaine
+
+9: Créé un iscsi storage + LVM
+
+
+10: transférer le rôle PDC + à quoi il sert
