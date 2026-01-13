@@ -2,6 +2,21 @@
 
 Ce guide d'étude est conçu pour consolider et évaluer votre compréhension des concepts clés abordés dans les laboratoires sur Proxmox, Active Directory et SNMP. Il est structuré pour vous aider à réviser activement les connaissances techniques, à synthétiser des informations complexes et à vous préparer à des évaluations approfondies. Chaque section a un objectif pédagogique précis : le quiz pour une révision rapide des faits, les essais pour développer une compréhension conceptuelle approfondie, et le glossaire pour solidifier le vocabulaire technique.
 
+
+Role | Function
+-- | --
+Schema Master | The Blueprint Keeper. Controls the structure of your AD (e.g., "User" objects have "First Name" and "Last Name" fields). It is the only DC that can modify the schema (e.g., when installing Exchange Server).
+Domain Naming Master | The Traffic Controller. Ensures that when you add or remove a domain from the forest, the name is unique. It prevents two admins from creating a domain named corp.example.com at the same time.
+
+
+Role | Function
+-- | --
+PDC Emulator | The Workhorse. This is the most critical role for daily operations. • Time Sync: Acts as the master clock for the domain. • Passwords: Password changes replicate here immediately. If a login fails on another DC, it checks with the PDC to see if the password was recently changed. • Group Policy: By default, GPO edits occur here.
+RID Master | The ID Distributor. Every object in AD needs a unique ID (SID). The RID Master hands out blocks of unique numbers (RIDs) to other DCs so they can create new users and computers without creating duplicate IDs.
+Infrastructure Master | The Translator. Responsible for updating references to objects in other domains. For example, if a user from Domain A is in a group in Domain B, this role ensures the group knows the user's current status.
+
+
+
 ##### Quiz à Réponses Courtes
 
 **Objectif :**  Cette section vise à tester votre connaissance des faits et concepts fondamentaux. Répondre à ces questions vous aidera à identifier rapidement les domaines que vous maîtrisez et ceux qui nécessitent une révision plus approfondie. Essayez de répondre à chaque question en deux ou trois phrases claires et concises.
