@@ -160,4 +160,21 @@ uniquement si il est définitivement HS
 9: Créé un iscsi storage + LVM
 
 
-10: libre nms 
+### 10: libre nms 
+
+comme pour la question créer une VLAN 
+puis créer une règle qui bloque le trafic tcp
+<img width="929" height="786" alt="image" src="https://github.com/user-attachments/assets/7f1a92a0-fd1e-4c2d-974d-54687519252b" />
+
+activer les règles pour SNMP 
+
+<img width="692" height="852" alt="image" src="https://github.com/user-attachments/assets/63123edb-e7e0-45a0-b612-855c9db7e652" />
+
+Pour voir le site de libren monitoring -> sur une VM ouvrir google et mettre https://10.3.0.53:8000 !!! c'est l'ip de la VM103 où est lancé dans docker le programme librenms
+
+<img width="876" height="597" alt="image" src="https://github.com/user-attachments/assets/3e5fda8f-8732-4498-a751-2cfe18f7daa7" />
+
+<img width="526" height="539" alt="image" src="https://github.com/user-attachments/assets/ff0883f8-49a3-41b7-bcda-bc34ce273826" />
+ DANS HOSTNAME faut mettre l'ip de la machine à surveiller
+
+
