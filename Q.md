@@ -1,5 +1,20 @@
 1: Ajouter un hote à un cluster, Schéma
 
+<img width="1235" height="1320" alt="image" src="https://github.com/user-attachments/assets/d97801de-b00e-4c48-b970-c50d4d2848e7" />
+
+Hyp0301 et hyp0302 -> root mdp test -> linux
+
+<img width="1435" height="688" alt="image" src="https://github.com/user-attachments/assets/7e0e0642-fdfe-4f81-a7aa-e5e1da0421fd" />
+
+<img width="1179" height="586" alt="image" src="https://github.com/user-attachments/assets/c1220dac-76ba-449f-aadd-42b590ffc2d1" />
+
+CONFIG POUR LE HYP0302
+qu'il soit config ip 
+connexion linux bridge 
+
+<img width="1434" height="354" alt="image" src="https://github.com/user-attachments/assets/a7396763-50f8-4576-ac9b-41f9d5081029" />
+
+
 
 2:C'est quoi le PDC et comment changer de DC, qu'est ce qu'il fait s'il est KO
 
