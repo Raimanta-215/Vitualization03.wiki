@@ -3,8 +3,15 @@
 
 2:C'est quoi le PDC et comment changer de DC, qu'est ce qu'il fait s'il est KO
 
+Primary domain controleur
 c'est un role FSMO d'active directory, 
 
+Il joue un rôle clé pour :
+
+* Authentification des utilisateurs
+* Synchronisation de l’heure
+* Gestion des mots de passe
+* Compatibilité avec anciens systèmes
 
 3: modifier policies d'un password
 
@@ -60,7 +67,23 @@ Le RID Master :
 
 qu'un seul RID par domaine
 
+si le DC fonctionne --> fait un transfert
+Ouvrir Utilisateurs et ordinateurs Active Directory
+
+* Clic droit sur le domaine
+* Maîtres d’opérations
+* Onglet RID
+* Cliquer sur Modifier
+
+Si le DC est KO --> Forcer(Seize)
+uniquement si il est définitivement HS
+
+
 9: Créé un iscsi storage + LVM
 
 
 10: transférer le rôle PDC + à quoi il sert
+
+
+
+11: libre nms 
